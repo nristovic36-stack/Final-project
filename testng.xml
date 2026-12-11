@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="SauceDemo Complete Test Suite" verbose="1">
+    <test name="All Functional, Security and Edge Case Tests">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.InventoryTest"/>
+            <class name="tests.ProductDetailsTest"/>
+            <class name="tests.CartTest"/>
+            <class name="tests.CartCombinationsTest"/>
+            <class name="tests.CheckoutTest"/>
+            <class name="tests.SideBarTest"/>
+            <class name="tests.SecurityAndSpecialUsersTest"/>
+            <class name="tests.LogoutTest"/>
+        </classes>
+    </test>
+</suite>
+
