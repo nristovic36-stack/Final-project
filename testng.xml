@@ -2,15 +2,15 @@
 <suite name="SauceDemo Complete Test Suite" verbose="1">
     <test name="All Functional, Security and Edge Case Tests">
         <classes>
-            <class name="tests.LoginTest"/>
-            <class name="tests.InventoryTest"/>
-            <class name="tests.ProductDetailsTest"/>
-            <class name="tests.CartTest"/>
-            <class name="tests.CartCombinationsTest"/>
-            <class name="tests.CheckoutTest"/>
-            <class name="tests.SideBarTest"/>
-            <class name="tests.SecurityAndSpecialUsersTest"/>
-            <class name="tests.LogoutTest"/>
+            <class name="Tests.LoginTest"/>
+            <class name="Tests.InventoryTest"/>
+            <class name="Tests.ProductDetailsTest"/>
+            <class name="Tests.CartTest"/>
+            <class name="Tests.CartCombinationsTest"/>
+            <class name="Tests.CheckoutTest"/>
+            <class name="Tests.SideBarTest"/>
+            <class name="Tests.SecurityAndSpecialUsersTest"/>
+            <class name="Tests.LogoutTest"/>
         </classes>
     </test>
 </suite>

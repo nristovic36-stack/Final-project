@@ -1,4 +1,4 @@
-package tests;
+package Tests;
 
 import Base.BaseTest;
 import org.testng.Assert;
