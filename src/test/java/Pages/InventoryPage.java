@@ -50,6 +50,10 @@ public class InventoryPage {
         return driver.findElement(By.className("shopping_cart_badge"));
     }
 
+    public List<WebElement> getCartBadges() {
+        return driver.findElements(By.className("shopping_cart_badge"));
+    }
+
     public List<WebElement> getProductNames() {
         return driver.findElements(By.className("inventory_item_name"));
     }

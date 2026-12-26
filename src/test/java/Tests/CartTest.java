@@ -9,7 +9,7 @@ public class CartTest extends BaseTest {
 
     @BeforeMethod
     public void pageSetUp() {
-        driver.navigate().to("https://www.saucedemo.com/");
+        driver.navigate().to("https://saucedemo.com");
         loginPage.login("standard_user", "secret_sauce");
         inventoryPage.removeAllProducts();
     }
@@ -53,7 +53,7 @@ public class CartTest extends BaseTest {
     }
 
     @Test(priority = 5)
-    public void cartRetainsItemsAfterPageRefresh() {
+    public void cartAfterPageRefresh() {
         inventoryPage.addBackpackToCart();
         driver.navigate().refresh();
 
@@ -68,10 +68,8 @@ public class CartTest extends BaseTest {
         Assert.assertTrue(driver.getCurrentUrl().endsWith("/inventory.html"));
     }
 
-
-
     @Test(priority = 7)
-    public void checkoutWithEmptyCartEdgeCase() {
+    public void checkoutWithEmptyCart() {
         inventoryPage.clickCartIcon();
         Assert.assertEquals(cartPage.getCartItems().size(), 0);
 
@@ -85,11 +83,4 @@ public class CartTest extends BaseTest {
         checkoutStepTwoPage.clickFinish();
         Assert.assertEquals(checkoutCompletePage.getCompleteHeader().getText(), "Thank you for your order!");
     }
-
-
-
-
-
-
-
 }

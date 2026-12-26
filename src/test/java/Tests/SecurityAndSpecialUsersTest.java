@@ -17,7 +17,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 1)
-    public void accessCartWithoutLoginShowsError() {
+    public void accessCartWithoutLogin() {
         String baseUrl = driver.getCurrentUrl();
         driver.navigate().to(baseUrl + "cart.html");
         Assert.assertTrue(driver.getCurrentUrl().endsWith(".com/"));
@@ -26,7 +26,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 2)
-    public void accessCheckoutStepOneWithoutLoginShowsError() {
+    public void accessCheckoutStepOneWithoutLogin() {
         String baseUrl = driver.getCurrentUrl();
         driver.navigate().to(baseUrl + "checkout-step-one.html");
         Assert.assertTrue(driver.getCurrentUrl().endsWith(".com/"));
@@ -35,7 +35,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 3)
-    public void accessCheckoutStepTwoWithoutLoginShowsError() {
+    public void accessCheckoutStepTwoWithoutLogin() {
         String baseUrl = driver.getCurrentUrl();
         driver.navigate().to(baseUrl + "checkout-step-two.html");
         Assert.assertTrue(driver.getCurrentUrl().endsWith(".com/"));
@@ -44,7 +44,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 4)
-    public void browserBackButtonAfterLogoutDoesNotRestoreSession() {
+    public void backButtonAfterLogout() {
         loginPage.login("standard_user", "secret_sauce");
         sidebarPage.logout();
         driver.navigate().back();
@@ -55,7 +55,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 5)
-    public void problemUserBrokenImagesVerification() {
+    public void problemUserBrokenImages() {
         loginPage.login("problem_user", "secret_sauce");
         String firstImageSrc = inventoryPage.getProductImages().get(0).getAttribute("src");
         String secondImageSrc = inventoryPage.getProductImages().get(1).getAttribute("src");
@@ -64,7 +64,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 6)
-    public void performanceGlitchUserLoadTimeVerification() {
+    public void performanceGlitchUserLogin() {
         loginPage.login("performance_glitch_user", "secret_sauce");
 
         WebDriverWait driverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -74,7 +74,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
     }
 
     @Test(priority = 7)
-    public void lockedOutUserCannotBypassLoginValidation() {
+    public void lockedOutUserDirectUrlAccess() {
         String baseUrl = driver.getCurrentUrl();
         loginPage.login("locked_out_user", "secret_sauce");
         driver.navigate().to(baseUrl + "inventory.html");
@@ -83,4 +83,7 @@ public class SecurityAndSpecialUsersTest extends BaseTest {
         Assert.assertEquals(loginPage.getErrorMessage().getText(),
                 "Epic sadface: You can only access '/inventory.html' when you are logged in.");
     }
+
+
+
 }

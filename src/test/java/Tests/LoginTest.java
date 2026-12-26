@@ -1,13 +1,9 @@
 package Tests;
 
 import Base.BaseTest;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
 
 public class LoginTest extends BaseTest {
 
@@ -32,14 +28,14 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 3)
-    public void lockedOutUserWithWrongPasswordShowsGenericError() {
+    public void lockedOutUserWithWrongPassword() {
         loginPage.login("locked_out_user", "wrong_password");
         Assert.assertEquals(loginPage.getErrorMessage().getText(),
                 "Epic sadface: Username and password do not match any user in this service");
     }
 
     @Test(priority = 4)
-    public void validLoginAfterLockedOutUserAttempt() {
+    public void validLoginAfterLockedOutUser() {
         loginPage.login("locked_out_user", "secret_sauce");
         Assert.assertTrue(loginPage.getErrorMessage().isDisplayed());
 
@@ -49,23 +45,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test(priority = 5)
-    public void problemUserBrokenImagesVerification() {
-        loginPage.login("problem_user", "secret_sauce");
-        String firstImageSrc = inventoryPage.getProductImages().get(0).getAttribute("src");
-        String secondImageSrc = inventoryPage.getProductImages().get(1).getAttribute("src");
-        Assert.assertEquals(firstImageSrc, secondImageSrc);
-    }
-
-    @Test(priority = 6)
-    public void performanceGlitchUserLoadTimeVerification() {
-        loginPage.login("performance_glitch_user", "secret_sauce");
-        WebDriverWait driverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        driverWait.until(ExpectedConditions.urlContains("/inventory.html"));
-        Assert.assertEquals(inventoryPage.getPageTitle().getText(), "Products");
-    }
-
-    @Test(priority = 7)
-    public void errorUserLastNameFieldBugVerification() {
+    public void errorUserLastNameBug() {
         loginPage.login("error_user", "secret_sauce");
         inventoryPage.addBackpackToCart();
         inventoryPage.clickCartIcon();
@@ -74,23 +54,23 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(checkoutStepOnePage.getLastNameField().getAttribute("value"), "");
     }
 
-    @Test(priority = 8)
-    public void visualUserCartIconAlignmentBugVerification() {
+    @Test(priority = 6)
+    public void visualUserCartBug() {
         loginPage.login("visual_user", "secret_sauce");
         String cartContainerClass = inventoryPage.getCartContainer().getAttribute("class");
         Assert.assertTrue(cartContainerClass.contains("visual_failure"));
     }
 
-    @Test(priority = 9)
-    public void loginWithEmptyUsernameAndPassword() {
+    @Test(priority = 7)
+    public void loginWithEmptyFields() {
         loginPage.login("", "");
         Assert.assertTrue(driver.getCurrentUrl().endsWith(".com/"));
         Assert.assertEquals(loginPage.getErrorMessage().getText(),
                 "Epic sadface: Username is required");
     }
 
-    @Test(priority = 10)
-    public void loginWithUsernameAndEmptyPassword() {
+    @Test(priority = 8)
+    public void loginWithEmptyPassword() {
         loginPage.login("standard_user", "");
         Assert.assertTrue(driver.getCurrentUrl().endsWith(".com/"));
         Assert.assertEquals(loginPage.getErrorMessage().getText(),

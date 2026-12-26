@@ -1,7 +1,6 @@
 package Pages;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -43,36 +42,30 @@ public class SidebarPage {
     }
 
     public void openSidebar() {
-        WebElement menuBtn = wait.until(ExpectedConditions.elementToBeClickable(By.id("react-burger-menu-btn")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", menuBtn);
+        wait.until(ExpectedConditions.elementToBeClickable(getBurgerMenuButton())).click();
     }
 
     public void closeSidebar() {
-        WebElement closeBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("react-burger-cross-btn")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", closeBtn);
+        wait.until(ExpectedConditions.elementToBeClickable(getCloseMenuButton())).click();
     }
 
     public void clickAllItems() {
         openSidebar();
-        WebElement allItems = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inventory_sidebar_link")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", allItems);
+        wait.until(ExpectedConditions.elementToBeClickable(getAllItemsLink())).click();
     }
 
     public void clickAbout() {
         openSidebar();
-        WebElement about = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("about_sidebar_link")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", about);
+        wait.until(ExpectedConditions.elementToBeClickable(getAboutLink())).click();
     }
 
     public void logout() {
         openSidebar();
-        WebElement logoutBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("logout_sidebar_link")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", logoutBtn);
+        wait.until(ExpectedConditions.elementToBeClickable(getLogoutLink())).click();
     }
 
     public void resetAppState() {
         openSidebar();
-        WebElement resetBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("reset_sidebar_link")));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", resetBtn);
+        wait.until(ExpectedConditions.elementToBeClickable(getResetAppStateLink())).click();
     }
 }

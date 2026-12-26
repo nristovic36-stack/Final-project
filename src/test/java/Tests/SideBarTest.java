@@ -8,6 +8,7 @@ import org.testng.annotations.Test;
 
 public class SideBarTest extends BaseTest {
 
+
     @BeforeMethod
     public void pageSetUp() {
         driver.navigate().to("https://saucedemo.com");
@@ -104,4 +105,8 @@ public class SideBarTest extends BaseTest {
         Assert.assertEquals(loginPage.getErrorMessage().getText(),
                 "Epic sadface: Sorry, this user has been locked out.");
     }
+
+
+
+
 }

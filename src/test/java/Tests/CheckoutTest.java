@@ -1,13 +1,9 @@
 package Tests;
 
 import Base.BaseTest;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
 
 public class CheckoutTest extends BaseTest {
 
@@ -56,9 +52,6 @@ public class CheckoutTest extends BaseTest {
         checkoutStepOnePage.fillCustomerInfo("Marko", "Petrovic", "11000");
         checkoutStepOnePage.clickContinue();
 
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.urlContains("/checkout-step-two.html"));
-
         checkoutStepTwoPage.clickCancel();
         Assert.assertTrue(driver.getCurrentUrl().endsWith("/inventory.html"));
     }
@@ -88,9 +81,4 @@ public class CheckoutTest extends BaseTest {
         checkoutCompletePage.clickBackHome();
         Assert.assertTrue(driver.getCurrentUrl().endsWith("/inventory.html"));
     }
-
-
-
-
-
 }
