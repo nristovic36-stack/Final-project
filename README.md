@@ -6,7 +6,7 @@ Project Overview
 
 • Manual Testing: 75 Test Cases (SauceDemo_Test_Cases.xlsx) covering Login, Inventory, Cart, and Checkout flows
 
-• Defect Reporting: 19 Detailed Bug Reports (SauceDemo_Bug_Reports.xlsx) across standard and demo user accounts
+• Defect Reporting: 16 Detailed Bug Reports (SauceDemo_Bug_Reports.xlsx) across standard and demo user accounts
 
 • UI Automation: Automated regression & functional test suite built with Java, Selenium WebDriver, TestNG, and Maven
 
