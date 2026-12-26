@@ -18,7 +18,7 @@ Project Structure
 
 • SauceDemo_Test_Cases.xlsx – 75 manual test cases with execution status
 
-• SauceDemo_Bug_Reports.xlsx – 19 documented bug reports
+• SauceDemo_Bug_Reports.xlsx – 16 documented bug reports
 
 • pom.xml – Maven dependencies & build configuration
 
