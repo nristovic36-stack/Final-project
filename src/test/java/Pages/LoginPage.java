@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+// Page Object class for the Login page (/)
 public class LoginPage {
     public WebDriver driver;
 
@@ -11,6 +12,7 @@ public class LoginPage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getLoginLogo() {
         return driver.findElement(By.className("login_logo"));
     }
@@ -39,6 +41,7 @@ public class LoginPage {
         return driver.findElement(By.className("error-button"));
     }
 
+    // Actions
     public void enterUsername(String username) {
         getUsernameField().clear();
         getUsernameField().sendKeys(username);
@@ -53,6 +56,7 @@ public class LoginPage {
         getLoginButton().click();
     }
 
+    // Helper method for full login flow
     public void login(String username, String password) {
         enterUsername(username);
         enterPassword(password);

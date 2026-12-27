@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+// Page Object class for the Product Details page (/inventory-item.html)
 public class ProductDetailsPage {
     public WebDriver driver;
 
@@ -11,6 +12,7 @@ public class ProductDetailsPage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getProductName() {
         return driver.findElement(By.className("inventory_details_name"));
     }
@@ -39,6 +41,7 @@ public class ProductDetailsPage {
         return driver.findElement(By.id("back-to-products"));
     }
 
+    // Actions
     public void clickAddToCart() {
         getAddToCartButton().click();
     }
@@ -50,8 +53,5 @@ public class ProductDetailsPage {
     public void clickBackToProducts() {
         getBackToProductsButton().click();
     }
-
-
-
 
 }

@@ -5,8 +5,10 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+// Tests for Shopping Cart functionality and empty cart checkout edge case
 public class CartTest extends BaseTest {
 
+    // Log in and ensure cart is empty before each test
     @BeforeMethod
     public void pageSetUp() {
         driver.navigate().to("https://saucedemo.com");
@@ -14,6 +16,7 @@ public class CartTest extends BaseTest {
         inventoryPage.removeAllProducts();
     }
 
+    // TC_30: Verify single added item appears in Cart
     @Test(priority = 1)
     public void verifySingleItemInCart() {
         inventoryPage.addBackpackToCart();
@@ -24,6 +27,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(cartPage.getCartItemNames().get(0).getText(), "Sauce Labs Backpack");
     }
 
+    // TC_31: Verify multiple added items appear in Cart in expected order
     @Test(priority = 2)
     public void verifyBackpackAndFleeceJacketInCart() {
         inventoryPage.addBackpackToCart();
@@ -35,6 +39,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(cartPage.getCartItemNames().get(1).getText(), "Sauce Labs Fleece Jacket");
     }
 
+    // TC_32: Verify all 6 products appear in Cart
     @Test(priority = 3)
     public void verifyAllSixItemsInCart() {
         inventoryPage.addMultipleProducts(6);
@@ -43,6 +48,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(cartPage.getCartItems().size(), 6);
     }
 
+    // TC_33: Remove item directly from Cart page
     @Test(priority = 4)
     public void removeItemFromCartPage() {
         inventoryPage.addBackpackToCart();
@@ -52,6 +58,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(cartPage.getCartItems().size(), 0);
     }
 
+    // TC_34: Verify cart badge count persists after page reload
     @Test(priority = 5)
     public void cartAfterPageRefresh() {
         inventoryPage.addBackpackToCart();
@@ -60,6 +67,7 @@ public class CartTest extends BaseTest {
         Assert.assertEquals(inventoryPage.getCartBadge().getText(), "1");
     }
 
+    // TC_35: Verify 'Continue Shopping' redirects back to Inventory page
     @Test(priority = 6)
     public void continueShoppingRedirectsToInventory() {
         inventoryPage.clickCartIcon();
@@ -68,6 +76,7 @@ public class CartTest extends BaseTest {
         Assert.assertTrue(driver.getCurrentUrl().endsWith("/inventory.html"));
     }
 
+    // TC_36 / BUG-01: Known issue - checkout allows completing an order with an empty cart ($0.00 total)
     @Test(priority = 7)
     public void checkoutWithEmptyCart() {
         inventoryPage.clickCartIcon();

@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
+// Page Object class for the Burger / Sidebar navigation menu
 public class SidebarPage {
     public WebDriver driver;
     public WebDriverWait wait;
@@ -17,6 +18,7 @@ public class SidebarPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    // Elements
     public WebElement getBurgerMenuButton() {
         return driver.findElement(By.id("react-burger-menu-btn"));
     }
@@ -41,6 +43,7 @@ public class SidebarPage {
         return driver.findElement(By.id("reset_sidebar_link"));
     }
 
+    // Actions (explicit waits are used because the sidebar menu slides open with animation)
     public void openSidebar() {
         wait.until(ExpectedConditions.elementToBeClickable(getBurgerMenuButton())).click();
     }

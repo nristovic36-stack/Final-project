@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+// Page Object class for the Order Confirmation page (/checkout-complete.html)
 public class CheckoutCompletePage {
     public WebDriver driver;
 
@@ -11,6 +12,7 @@ public class CheckoutCompletePage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getPageTitle() {
         return driver.findElement(By.className("title"));
     }
@@ -31,6 +33,7 @@ public class CheckoutCompletePage {
         return driver.findElement(By.id("back-to-products"));
     }
 
+    // Actions
     public void clickBackHome() {
         getBackHomeButton().click();
     }

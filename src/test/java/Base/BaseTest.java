@@ -11,6 +11,7 @@ import Pages.*;
 
 import java.time.Duration;
 
+// Base class containing WebDriver configuration and shared Page Objects
 public class BaseTest {
 
     public WebDriver driver;
@@ -28,6 +29,7 @@ public class BaseTest {
     public void setUp() {
         WebDriverManager.chromedriver().setup();
 
+        // Guest mode and disabled password leak popup so Chrome alerts don't block tests
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--disable-features=PasswordLeakDetection");
         options.addArguments("--guest");
@@ -39,6 +41,7 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
         driver.navigate().to("https://saucedemo.com");
 
+        // Initialize Page Objects
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
         productDetailsPage = new ProductDetailsPage(driver);
@@ -49,6 +52,7 @@ public class BaseTest {
         sidebarPage = new SidebarPage(driver);
     }
 
+    // Close browser after all tests in the class finish
     @AfterClass
     public void tearDown() {
         if (driver != null) {

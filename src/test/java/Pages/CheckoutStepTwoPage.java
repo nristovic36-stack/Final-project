@@ -9,6 +9,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
+// Page Object class for Checkout Step Two / Overview (/checkout-step-two.html)
 public class CheckoutStepTwoPage {
     public WebDriver driver;
 
@@ -16,6 +17,7 @@ public class CheckoutStepTwoPage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getPageTitle() {
         return driver.findElement(By.className("title"));
     }
@@ -52,10 +54,12 @@ public class CheckoutStepTwoPage {
         return driver.findElement(By.id("cancel"));
     }
 
+    // Actions
     public void clickFinish() {
         getFinishButton().click();
     }
 
+    // Waits for Step Two URL and clickable Cancel button before clicking
     public void clickCancel() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.urlContains("/checkout-step-two.html"));

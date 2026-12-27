@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
+// Page Object class for the Shopping Cart page (/cart.html)
 public class CartPage {
     public WebDriver driver;
 
@@ -13,6 +14,7 @@ public class CartPage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getPageTitle() {
         return driver.findElement(By.className("title"));
     }
@@ -45,6 +47,7 @@ public class CartPage {
         return driver.findElement(By.id("checkout"));
     }
 
+    // Builds dynamic remove button ID from product name (e.g. "Sauce Labs Backpack" -> "remove-sauce-labs-backpack")
     public void removeProductByName(String productName) {
         String formattedName = productName.toLowerCase().replace(" ", "-");
         driver.findElement(By.id("remove-" + formattedName)).click();

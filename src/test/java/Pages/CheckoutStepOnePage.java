@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+// Page Object class for Checkout Step One (/checkout-step-one.html)
 public class CheckoutStepOnePage {
     public WebDriver driver;
 
@@ -11,6 +12,7 @@ public class CheckoutStepOnePage {
         this.driver = driver;
     }
 
+    // Elements
     public WebElement getPageTitle() {
         return driver.findElement(By.className("title"));
     }
@@ -43,6 +45,7 @@ public class CheckoutStepOnePage {
         return driver.findElement(By.className("error-button"));
     }
 
+    // Actions
     public void enterFirstName(String firstName) {
         getFirstNameField().clear();
         getFirstNameField().sendKeys(firstName);
@@ -58,6 +61,7 @@ public class CheckoutStepOnePage {
         getPostalCodeField().sendKeys(postalCode);
     }
 
+    // Helper method to fill all customer info fields at once
     public void fillCustomerInfo(String firstName, String lastName, String postalCode) {
         enterFirstName(firstName);
         enterLastName(lastName);

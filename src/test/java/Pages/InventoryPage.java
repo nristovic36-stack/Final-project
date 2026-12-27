@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.List;
 
+// Page Object class for the Products / Inventory page (/inventory.html)
 public class InventoryPage {
     public WebDriver driver;
 
@@ -18,6 +19,7 @@ public class InventoryPage {
         return driver.findElement(By.className("title"));
     }
 
+    // Sort dropdown and options
     public WebElement getSortDropdown() {
         return driver.findElement(By.className("product_sort_container"));
     }
@@ -38,6 +40,7 @@ public class InventoryPage {
         return driver.findElement(By.cssSelector(".product_sort_container option[value='hilo']"));
     }
 
+    // Header cart elements
     public WebElement getCartContainer() {
         return driver.findElement(By.id("shopping_cart_container"));
     }
@@ -54,6 +57,7 @@ public class InventoryPage {
         return driver.findElements(By.className("shopping_cart_badge"));
     }
 
+    // Product lists and generic buttons
     public List<WebElement> getProductNames() {
         return driver.findElements(By.className("inventory_item_name"));
     }
@@ -78,6 +82,7 @@ public class InventoryPage {
         return driver.findElements(By.cssSelector("button[id^='remove']"));
     }
 
+    // Individual product titles
     public WebElement getBackpackTitle() {
         return driver.findElement(By.id("item_4_title_link"));
     }
@@ -102,6 +107,7 @@ public class InventoryPage {
         return driver.findElement(By.id("item_3_title_link"));
     }
 
+    // Individual product images
     public WebElement getBackpackImage() {
         return driver.findElement(By.id("item_4_img_link"));
     }
@@ -126,6 +132,7 @@ public class InventoryPage {
         return driver.findElement(By.id("item_3_img_link"));
     }
 
+    // Individual Add to Cart buttons
     public WebElement getAddBackpackButton() {
         return driver.findElement(By.id("add-to-cart-sauce-labs-backpack"));
     }
@@ -150,6 +157,7 @@ public class InventoryPage {
         return driver.findElement(By.id("add-to-cart-test.allthethings()-t-shirt-(red)"));
     }
 
+    // Individual Remove buttons
     public WebElement getRemoveBackpackButton() {
         return driver.findElement(By.id("remove-sauce-labs-backpack"));
     }
@@ -174,6 +182,7 @@ public class InventoryPage {
         return driver.findElement(By.id("remove-test.allthethings()-t-shirt-(red)"));
     }
 
+    // Footer elements
     public WebElement getTwitterLink() {
         return driver.findElement(By.cssSelector("a[data-test='social-twitter']"));
     }
@@ -190,6 +199,7 @@ public class InventoryPage {
         return driver.findElement(By.className("footer_copy"));
     }
 
+    // Actions and helper methods
     public void scrollToElement(WebElement element) {
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", element);
@@ -291,12 +301,14 @@ public class InventoryPage {
         getCartIcon().click();
     }
 
+    // Always clicks index 0 because each clicked button changes from "Add to cart" to "Remove"
     public void addMultipleProducts(int count) {
         for (int i = 0; i < count; i++) {
             getAllAddToCartButtons().get(0).click();
         }
     }
 
+    // Removes all added products from the Inventory page
     public void removeAllProducts() {
         for (int i = 0; i < 6; i++) {
             if (!getAllRemoveButtons().isEmpty()) {
