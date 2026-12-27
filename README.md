@@ -31,6 +31,6 @@ Tools
 
 1. Clone the repo:
    bash
-   git clone https://github.com
+   git clone https://github.com/nristovic36-stack/Final-project
 2. Open the project in IntelliJ IDEA as a Maven project and wait for pom.xml dependencies to download.
 3. Run `testng.xml` or execute mvn test in terminal.
